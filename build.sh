@@ -8,6 +8,9 @@ set -euo pipefail
 root=$PWD
 cd src/wpewebkit-*/
 apt-get build-dep -y .
+# Skia needs Fontconfig, which Debian's build dependencies don't name: sid's libharfbuzz-dev brings it,
+# trixie's doesn't
+apt-get install -y --no-install-recommends libfontconfig-dev
 
 # The release notes: Debian's own entries since the version of the last release (its security fixes list
 # WebKit's WSA numbers), before our entry is added
